@@ -22,3 +22,7 @@ opencode/plugins/beacon.ts
 opencode/plugins/optmem/memory/.lock
 opencode/plugins/optmem/memory/TREE
 opencode/plugins/optmem/memory/LOG.txt
+opencode/plugins/crew/worklog/
+opencode/plugins/crew/*/memo/.lock
+opencode/plugins/crew/*/memo/TREE
+opencode/plugins/crew/*/memo/LOG.txt

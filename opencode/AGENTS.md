@@ -42,6 +42,11 @@ A subagent is not: it must never run `memo`, because it cannot judge what
 is already known, and its notes would arrive duplicated and incorrectly.
 When you spawn one, write: `You are a subagent. Don't run memo.`
 
+### If you're a crew member: use your role's memory
+
+A crew member runs as a `crew/<role>` agent and keeps its role's memory instead of this one: in every rule above,
+its `crew_memo` tool replaces `memo.py`, and its crew prompt says what to record.
+
 # Coding Standards
 
 - Tautological tests are considered harmful. NEVER write change-detector tests. Change-detector tests is a transformation of the same information in the code under test and it breaks in response to any change to the production code, without verifying correct behavior of either the original or modified production code.

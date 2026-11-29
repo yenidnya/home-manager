@@ -11,7 +11,7 @@
   {memo} config [NAME=N]  show this memory's sizes, or change one.
   {memo} import <file>    bulk-load dated memories (bootstrap only).
 
-The memories live in ~/.optmem/memory, or in $MEMORY_DIR if set.
+The memories live in ~/.config/opencode/plugins/optmem/memory, or in $MEMORY_DIR if set.
 See github.com/VictorTaelin/OptMem.
 """
 
@@ -134,7 +134,7 @@ def cover(T, budget):
 # ---------------------------------------------------------------- store
 
 def memory_dir():
-    return os.path.expanduser("~/.config/opencode/plugins/optmem/memory")
+    return os.path.expanduser(os.environ.get("MEMORY_DIR") or "~/.config/opencode/plugins/optmem/memory")
 
 
 def store():

@@ -1,0 +1,42 @@
+# What crew members may do outside the crew's own rules. They change anything on this machine, and they only read
+# external systems.
+
+# MCP servers that change only this machine: crew members use all their tools. Of every other MCP server, they use
+# only the tools whose first verb in the name reads, such as get, list, read or search. A name with no verb is a write.
+local_mcp:
+  - codebase-memory-mcp
+  - momentum
+
+# Tools of external MCP servers that read although their name has no read verb, as `<server>_<tool>` patterns.
+mcp_allow:
+  - builder-mcp_WorkspaceGitDetails
+  - design-inspector-mcp_di_quality_findings
+  - design-inspector-mcp_di_puffball_all_preflabels
+
+# Shell commands that change an external system. Every other command runs without asking.
+shell_deny:
+  - "git push *"
+  - "git -C * push *"
+  - "cr *"
+  - "curl *-X *"
+  - "curl *--request *"
+  - "curl *-d *"
+  - "curl *--data*"
+  - "curl *-F *"
+  - "curl *--form *"
+  - "curl *-T *"
+  - "curl *--upload-file *"
+  - "curl *--json *"
+  - "aws *"
+  - "ssh *"
+  - "scp *"
+
+# Read-only commands inside shell_deny.
+shell_allow:
+  - "aws * describe-*"
+  - "aws * get-*"
+  - "aws * list-*"
+  - "aws * batch-get-*"
+  - "aws * filter-*"
+  - "aws s3 ls *"
+  - "aws logs tail *"

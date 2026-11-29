@@ -1,0 +1,7 @@
+# The task pipeline. The crew tools enforce it, and a task loops through it until every stage passes it.
+contact: pm # talks with the human
+owner: principal # starts and cancels tasks; hears when a task passes
+stages: # a task's stages, in order; the first role builds it in the task's own workspace
+  - engineer
+  - reviewer
+  - qa
