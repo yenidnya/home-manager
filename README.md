@@ -72,8 +72,8 @@ Credentials and generated authentication state do not belong in either repositor
 
 ## Managed Configuration
 
-`home.nix` manages packages, Git, Zsh, Powerlevel10k, mise, Neovim, tmux, fzf, and zoxide.
-It links Neovim, btop, OpenCode, Alacritty, and steering files from this repository.
+`home.nix` manages packages, Git, Zsh, Powerlevel10k, mise, Neovim, tmux, Kitty, fzf, and zoxide.
+It links Neovim, btop, OpenCode, and steering files from this repository.
 
 OpenCode plugins load Kiro steering, skills, MCP servers, and agents from `~/.kiro`, and
 Claude Code agents from `~/.claude/agents`, at every start. Both do nothing when the
@@ -87,10 +87,10 @@ Mason stays available as a catalogue: its window lists these packages as managed
 and it refuses to install them. Add a tool to `neovimTools` under its Mason package name;
 a language server also needs its name in the `vim.lsp.enable` list in `p-lsp.lua`.
 
-GUI packages, Homebrew paths, and the Spotlight alias step apply only on macOS. Linux
-enables Home Manager's non-NixOS integration and keeps tmux sockets in `/tmp`, so
-sessions survive logout. mise installs Node from the `glibc-217` unofficial builds on
-Linux, because the official builds need glibc 2.28.
+GUI packages, Kitty, Homebrew paths, and the Spotlight alias step apply only on macOS. Linux
+installs Kitty's terminfo for SSH sessions, enables Home Manager's non-NixOS integration and
+keeps tmux sockets in `/tmp`, so sessions survive logout. mise installs Node from the
+`glibc-217` unofficial builds on Linux, because the official builds need glibc 2.28.
 
 Work-specific values belong in the overlay. Neovim reaches them through
 `require("optional")("local.NAME")`, which returns `nil` when the overlay is absent.

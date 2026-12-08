@@ -35,4 +35,5 @@ require("lazy").setup({
 	require("yenidnya.p-zenmode"),
 	require("yenidnya.p-git"),
 	require("yenidnya.p-noice"),
+	require("yenidnya.p-image"),
 })

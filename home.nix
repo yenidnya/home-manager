@@ -93,10 +93,11 @@ in
       ]
       ++ lib.attrValues neovimTools
       ++ lib.optionals isDarwin [
-        alacritty
         docker
         nerd-fonts.jetbrains-mono
-      ];
+      ]
+      # SSH sessions started from Kitty arrive with TERM=xterm-kitty.
+      ++ lib.optionals isLinux [ kitty.terminfo ];
 
     sessionPath = [
       "$HOME/.nix-profile/bin"
@@ -153,7 +154,6 @@ in
 
     configFile = {
       ".taplo.toml".source = ./.taplo.toml;
-      "alacritty/alacritty.toml".source = ./alacritty/alacritty.toml;
       "btop/btop.conf".source = config.lib.file.mkOutOfStoreSymlink "${configRepository}/btop/btop.conf";
       "git/ignore".source = ./git/ignore;
       "nvim".source = config.lib.file.mkOutOfStoreSymlink "${configRepository}/nvim";
@@ -191,6 +191,74 @@ in
 
     home-manager.enable = true;
 
+    kitty = {
+      enable = isDarwin;
+      # Every window runs tmux, which keeps the shell's prompt marks from reaching Kitty.
+      shellIntegration.mode = "disabled";
+      settings = {
+        font_family = ''family="JetBrainsMono Nerd Font Mono" style=Light'';
+        bold_font = ''family="JetBrainsMono Nerd Font Mono" style=Bold'';
+        italic_font = ''family="JetBrainsMono Nerd Font Mono" style=Italic'';
+        bold_italic_font = ''family="JetBrainsMono Nerd Font Mono" style="Bold Italic"'';
+        font_size = 18;
+        # Kitty rounds the glyph advance up to whole pixels, Alacritty rounds it down.
+        modify_font = "cell_width -1px";
+        # The macOS default adds 30% contrast, which thickens light text on a dark background.
+        text_composition_strategy = "1.0 0";
+        # The Mono font shrinks icons to one cell; this font's wider icons use the next cell when it is a space.
+        symbol_map = "U+E000-U+E00A,U+E0A0-U+E0A3,U+E0B0-U+E0C8,U+E0CA,U+E0CC-U+E0D2,U+E0D4,U+E0D6-U+E0D7,U+E200-U+E2A9,U+E300-U+E3E3,U+E5FA-U+E6B8,U+E700-U+E8EF,U+EA60-U+EA88,U+EA8A-U+EA8C,U+EA8F-U+EAC7,U+EAC9,U+EACC-U+EB09,U+EB0B-U+EB4E,U+EB50-U+EC1E,U+ED00-U+EFCE,U+F000-U+F381,U+F400-U+F533,U+F0001-U+F1AF0 JetBrainsMono Nerd Font";
+
+        foreground = "#d8d8d8";
+        background = "#181818";
+        background_opacity = "0.99";
+        cursor = "#d8d8d8";
+        cursor_text_color = "#181818";
+        selection_foreground = "none";
+        selection_background = "none";
+        color0 = "#181818";
+        color1 = "#ab4642";
+        color2 = "#a1b56c";
+        color3 = "#f7ca88";
+        color4 = "#7cafc2";
+        color5 = "#ba8baf";
+        color6 = "#86c1b9";
+        color7 = "#d8d8d8";
+        color8 = "#585858";
+        color9 = "#ab4642";
+        color10 = "#a1b56c";
+        color11 = "#f7ca88";
+        color12 = "#7cafc2";
+        color13 = "#ba8baf";
+        color14 = "#86c1b9";
+        color15 = "#f8f8f8";
+        color16 = "#dc9656";
+        color17 = "#a16946";
+        color18 = "#282828";
+        color19 = "#383838";
+        color20 = "#b8b8b8";
+        color21 = "#e8e8e8";
+
+        cursor_blink_interval = 0;
+        scrollback_lines = 100000;
+        wheel_scroll_multiplier = 3;
+        copy_on_select = "clipboard";
+
+        enable_audio_bell = false;
+        visual_bell_duration = "0.2";
+        visual_bell_color = "#ffffff";
+
+        remember_window_size = false;
+        initial_window_width = "125c";
+        initial_window_height = "28c";
+        window_padding_width = 5;
+        # tmux keeps the sessions of a closed window.
+        confirm_os_window_close = 0;
+        macos_quit_when_last_window_closed = true;
+        # Nix installs and updates Kitty.
+        update_check_interval = 0;
+      };
+    };
+
     mise = {
       enable = true;
       enableZshIntegration = true;
@@ -213,6 +281,8 @@ in
       withPython3 = false;
       sideloadInitLua = true;
       initLua = "vim.g.nix_mason_packages = ${lib.generators.toLua { } (lib.attrNames neovimTools)}";
+      # image.nvim converts and scales images with the ImageMagick CLI.
+      extraPackages = [ pkgs.imagemagick ];
     };
 
     tmux = {
@@ -229,7 +299,7 @@ in
       # Remote sessions must survive logout; logind deletes /run/user/<uid> at the last logout.
       secureSocket = false;
       shell = "${pkgs.zsh}/bin/zsh";
-      terminal = "alacritty";
+      terminal = "tmux-256color";
 
       plugins = with pkgs.tmuxPlugins; [
         sensible
@@ -247,9 +317,8 @@ in
         set -g default-command "$SHELL"
         set -g allow-rename on
         set -g renumber-windows on
-        set -ag terminal-overrides ",alacritty:RGB"
-        set -as terminal-overrides ',*:Smulx=\E[4::%p1%dm'
-        set -as terminal-overrides ',*:Setulc=\E[58::2::%p1%{65536}%/%d::%p1%{256}%/%{255}%&%d::%p1%{255}%&%d%;m'
+        # image.nvim sends Kitty graphics through tmux to the terminal.
+        set -g allow-passthrough on
         set -g detach-on-destroy off
         # Forward OSC 52 copies from programs in panes, such as Neovim over SSH, to the terminal.
         set -s set-clipboard on

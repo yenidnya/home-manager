@@ -15,10 +15,6 @@ return {
 				},
 				gitsigns = { enabled = false }, -- enable gitsigns
 				tmux = { enabled = false }, -- enable tmux line
-				alacritty = {
-					enabled = true,
-					font = "18", -- font size
-				},
 			},
 		})
 	end,

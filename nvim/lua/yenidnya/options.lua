@@ -18,7 +18,7 @@ opt.incsearch = true
 opt.mouse = "a"
 
 -- Over SSH outside tmux, copy to the client terminal with OSC 52. Paste returns the last copy,
--- because terminals such as Alacritty refuse OSC 52 reads by default.
+-- because terminals refuse OSC 52 reads or ask before each one.
 if vim.env.SSH_TTY and not vim.env.TMUX then
 	local osc52 = require("vim.ui.clipboard.osc52")
 	local last = { {}, "v" }
