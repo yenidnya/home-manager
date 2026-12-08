@@ -88,6 +88,7 @@ in
         uv
         unstable.codebase-memory-mcp
         opencode
+        vcpkg
         zig
       ]
       ++ lib.attrValues neovimTools
