@@ -118,7 +118,9 @@ in
       LUA_CPATH = ";;?${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}";
       LUA_PATH = ";;${config.xdg.configHome}/nvim/lua/yenidnya/?.lua";
       VISUAL = "nvim";
-    };
+    }
+    # Home Manager exports this only to systemd user services; SSH logins need it to find Kitty's terminfo.
+    // lib.optionalAttrs isLinux { TERMINFO_DIRS = config.systemd.user.sessionVariables.TERMINFO_DIRS; };
 
     # Spotlight refuses to index /nix, so store symlinks stay invisible to
     # Alfred. Real APFS aliases are indexable.
