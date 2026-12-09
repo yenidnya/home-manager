@@ -88,9 +88,9 @@ and it refuses to install them. Add a tool to `neovimTools` under its Mason pack
 a language server also needs its name in the `vim.lsp.enable` list in `p-lsp.lua`.
 
 GUI packages, Kitty, Homebrew paths, and the Spotlight alias step apply only on macOS. Linux
-installs Kitty's terminfo for SSH sessions, enables Home Manager's non-NixOS integration and
-keeps tmux sockets in `/tmp`, so sessions survive logout. mise installs Node from the
-`glibc-217` unofficial builds on Linux, because the official builds need glibc 2.28.
+links Kitty's terminfo into `~/.terminfo` for SSH sessions, enables Home Manager's non-NixOS
+integration and keeps tmux sockets in `/tmp`, so sessions survive logout. mise installs Node
+from the `glibc-217` unofficial builds on Linux, because the official builds need glibc 2.28.
 
 Work-specific values belong in the overlay. Neovim reaches them through
 `require("optional")("local.NAME")`, which returns `nil` when the overlay is absent.

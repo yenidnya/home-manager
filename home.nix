@@ -95,9 +95,7 @@ in
       ++ lib.optionals isDarwin [
         docker
         nerd-fonts.jetbrains-mono
-      ]
-      # SSH sessions started from Kitty arrive with TERM=xterm-kitty.
-      ++ lib.optionals isLinux [ kitty.terminfo ];
+      ];
 
     sessionPath = [
       "$HOME/.nix-profile/bin"
@@ -118,9 +116,12 @@ in
       LUA_CPATH = ";;?${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}";
       LUA_PATH = ";;${config.xdg.configHome}/nvim/lua/yenidnya/?.lua";
       VISUAL = "nvim";
-    }
-    # Home Manager exports this only to systemd user services; SSH logins need it to find Kitty's terminfo.
-    // lib.optionalAttrs isLinux { TERMINFO_DIRS = config.systemd.user.sessionVariables.TERMINFO_DIRS; };
+    };
+
+    # SSH logins from Kitty start the distribution's zsh, which finds xterm-kitty only in ~/.terminfo.
+    file = lib.mkIf isLinux {
+      ".terminfo/x/xterm-kitty".source = "${pkgs.kitty.terminfo}/share/terminfo/x/xterm-kitty";
+    };
 
     # Spotlight refuses to index /nix, so store symlinks stay invisible to
     # Alfred. Real APFS aliases are indexable.
